@@ -1,0 +1,7 @@
+(()=>{const F=s=>'function '+s+' {\n  \n}\n';
+const X=(id,track,title,xp,theory,task,sig,tests,hint='')=>({id,track,title:'🧩 Шаблонизатор: '+title,xp,theory,task,starter:F(sig),tests,hint});
+DATA.tasks.push(
+X('tpl_render',2,'Подстановка',70,'Движок ищет <code>{{путь}}</code> и берёт значение из данных. Вывод экранируется, «тройные» скобки — нет.','<code>render(tpl, data)</code>: <code>{{name}}</code> и <code>{{user.name}}</code> (путь через точку) с HTML-экранированием (<code>&amp; &lt; &gt; "</code>); <code>{{{x}}}</code> — без экранирования; нет значения — пустая строка.','render(tpl, data)',[["render('Привет, {{name}}!',{name:'Аня'})",'Привет, Аня!'],["render('{{user.name}}|{{x}}',{user:{name:'Б'}})",'Б|'],["render('{{a}} {{{a}}}',{a:'<b>'})",'&lt;b&gt; <b>']],'Сначала замени {{{ }}}, потом {{ }}'),
+X('tpl_each',3,'Циклы и условия',100,'Добавь блоки: <code>{{#each список}}…{{/each}}</code> и <code>{{#if флаг}}…{{/if}}</code>. Внутри цикла <code>{{this}}</code> — текущий элемент, а у объектов поля доступны напрямую.','Расширь <code>render</code>: циклы по массиву (с вложенной подстановкой) и условия (пусто/false — блок исчезает).','render(tpl, data)',[["render('<ul>{{#each xs}}<li>{{this}}</li>{{/each}}</ul>',{xs:['a','b']})",'<ul><li>a</li><li>b</li></ul>'],["render('{{#if on}}да{{/if}}{{#if off}}нет{{/if}}',{on:true,off:false})",'да'],["render('{{#each users}}{{name}};{{/each}}',{users:[{name:'A'},{name:'B'}]})",'A;B;']],'Рекурсивный вызов render для тела блока')
+);
+DATA.tasks.sort((a,b)=>a.track-b.track)})();
